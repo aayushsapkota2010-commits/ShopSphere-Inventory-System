@@ -1,97 +1,86 @@
-
 import java.util.ArrayList;
 import java.util.List;
 
 public class Inventory {
-
     private List<Product> products = new ArrayList<>();
 
+    public void addProduct(Product product) {
+        if (product == null) {
+            System.out.println("Invalid product.");
+            return;
+        }
 
+        if (product.getId() <= 0 ||
+            product.getName() == null ||
+            product.getName().trim().isEmpty() ||
+            product.getPrice() <= 0 ||
+            product.getStockQuantity() < 0) {
 
+            System.out.println("Invalid product details.");
+            return;
+        }
 
-public void addProduct(Product product) {
+        if (findById(product.getId()) != null) {
+            System.out.println("Product ID already exists.");
+            return;
+        }
 
-    
-    if (findById(product.getId()) != null) {
-        System.out.println("Error: Product ID already exists!");
-        return;
+        products.add(product);
+        System.out.println("Product added successfully!");
     }
 
-    
-    if (product.getId() <= 0 ||
-        product.getName().trim().isEmpty() ||
-        product.getPrice() < 0 ||
-        product.getStockQuantity() < 0) {
+    public Product findById(int id) {
+        for (Product product : products) {
+            if (product.getId() == id) {
+                return product;
+            }
+        }
 
-        System.out.println("Error: Invalid product details!");
-        return;
+        return null;
     }
 
-    products.add(product);
+    public void listProducts() {
+        if (products.isEmpty()) {
+            System.out.println("No products available.");
+            return;
+        }
 
-    System.out.println("Product added successfully!");
-}
+        System.out.println("\n========== PRODUCT LIST ==========");
 
-
-public void lowStockAlert(int threshold) {
-
-    boolean found = false;
-
-    System.out.println("\n----- LOW STOCK PRODUCTS -----");
-
-    for (Product product : products) {
-
-        if (product.getStockQuantity() < threshold) {
-
-            System.out.println(
-                product.getName() +
-                " - Stock: " +
-                product.getStockQuantity()
-            );
-
-            found = true;
+        for (Product product : products) {
+            System.out.println("ID: " + product.getId());
+            System.out.println("Name: " + product.getName());
+            System.out.println("Price: " + product.getPrice());
+            System.out.println("Stock: " + product.getStockQuantity());
+            System.out.println("--------------------------------");
         }
     }
 
-    if (!found) {
-        System.out.println("No low stock products found!");
-    }
-}
+    public void showLowStockProducts() {
+        boolean found = false;
 
+        System.out.println("\n========== LOW STOCK PRODUCTS ==========");
 
-public Product findById(int id) {
+        for (Product product : products) {
+            if (product.getStockQuantity() <= 5) {
+                System.out.println(
+                    product.getName() + " - Stock: " +
+                    product.getStockQuantity()
+                );
+                found = true;
+            }
+        }
 
-    for (Product product : products) {
-
-        if (product.getId() == id) {
-            return product;
+        if (!found) {
+            System.out.println("No low-stock products.");
         }
     }
 
-    return null;
-}
-
-
-public void listProducts() {
-
-    if (products.isEmpty()) {
-        System.out.println("No products available!");
-        return;
+    public List<Product> getProducts() {
+        return products;
     }
 
-    System.out.println("\n----- PRODUCT LIST -----");
-
-    for (Product product : products) {
-
-        System.out.println("ID: " + product.getId());
-        System.out.println("Name: " + product.getName());
-        System.out.println("Price: " +
-                String.format("%.2f", product.getPrice()));
-        System.out.println("Stock: " + product.getStockQuantity());
-
-        System.out.println("------------------------");
+    public void setProducts(List<Product> products) {
+        this.products = new ArrayList<>(products);
     }
-}
-
-
 }
