@@ -6,6 +6,7 @@ import java.util.Optional;
 import org.springframework.stereotype.Service;
 
 import com.shopsphere.api.entity.Product;
+import com.shopsphere.api.exception.ResourceNotFoundException;
 import com.shopsphere.api.repository.ProductRepository;
 
 @Service
@@ -32,5 +33,14 @@ public class ProductService {
 
     public List<Product> getLowStockProducts(int threshold) {
     return productRepository.findByStockQuantityLessThanEqual(threshold);
+}
+
+public int getProductStock(Long id) {
+    Product product = getProductById(id)
+            .orElseThrow(() ->
+                    new ResourceNotFoundException(
+                            "Product not found with ID: " + id));
+
+    return product.getStockQuantity();
 }
 }

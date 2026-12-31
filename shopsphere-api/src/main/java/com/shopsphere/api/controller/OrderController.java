@@ -5,6 +5,7 @@ import com.shopsphere.api.dto.OrderRequest;
 import com.shopsphere.api.entity.Order;
 import com.shopsphere.api.service.OrderService;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,20 +20,17 @@ public class OrderController {
         this.orderService = orderService;
     }
 
-    // Place a new order
     @PostMapping
     public ResponseEntity<Order> placeOrder(
-            @RequestBody OrderRequest request) {
+            @Valid @RequestBody OrderRequest request) {
 
         Order order = orderService.placeOrder(request);
 
-        return new ResponseEntity<>(order, HttpStatus.CREATED);
+        return ResponseEntity.status(HttpStatus.CREATED).body(order);
     }
 
-    // Get order by ID
     @GetMapping("/{id}")
-    public ResponseEntity<Order> getOrderById(
-            @PathVariable Long id) {
+    public ResponseEntity<Order> getOrderById(@PathVariable Long id) {
 
         Order order = orderService.getOrderById(id);
 
